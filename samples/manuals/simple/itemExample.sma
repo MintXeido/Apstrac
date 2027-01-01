@@ -1,0 +1,7 @@
+
+arr, myArray:
+    str, 'a',
+    str, 'b',
+    str, 'c',
+    str, 'd',
+    str, 'e';

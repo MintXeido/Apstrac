@@ -1,0 +1,108 @@
+
+file:
+    mat, &dea,
+    default, True,
+    meta, {
+        str, {
+            authors, { 'DMI Clover Lab Group', 'MintXeido' },
+            lastUpdated, '11/27/26'
+        }
+    }
+;
+
+// default DEA by DMI Clover Lab
+
+// Key concepts
+
+// enc - encoding protocol algorith
+// dec - decoding protocol algorith
+// ini - at beginning when interpretation phase begins
+
+// pre - what happens at the beginning of a DE process
+// mid - what happends throughout the DE process
+// pos - what happens at the end of the DE process
+
+// file - the current file
+// input - the input document
+
+// tokenize - the tokenization operation, turns all lines of string to tokens
+// textualize - the textualization operation, turns all tokens back to a line of string
+
+// expect - expects a specific set of data from a variable, object or class
+// if - if statement operation
+// is - is something
+// isnt - is not something
+
+// setvar - set a variable
+// prop - manage properties
+
+// conclude - concludes the overall protocol
+// continue - continues the process
+
+// next - goes the next process of a protocol
+// previous - goes the previous process of a protocol
+
+// Field Variables
+// &all - all fields and delimiters (class)
+// &st - stype field (class)
+// &dt - datatype field (class)
+// &delim - a delimiter (class)
+// &OB - an object field (class)
+// &VL - a value field (class)
+// &ID - an identifier field (class)
+
+// Enum Variables
+// &sma - simple manual (enum)
+// &cma - complex manual (enum)
+
+// Constant Variables
+// &latest - latest manual library version (string)
+
+// Contextual Variables
+// &final - the last snapshot made (input)
+// &first - the first snapshot made, that is, the initial input file state (input)
+
+// &index - n index throughout a loop (integer)
+// &field - n field throughout a loop (string)
+// &line - n line throughout a loop (integer)
+
+// At initialization
+ini:
+    expect, input, { 
+        file, {
+            mat, { &sma, &cma },
+            version, &latest
+        },
+        state, 0
+    }, { conclude, &first }
+;
+
+// Encoding Algorithm
+enc:
+    pre, {
+        textualize, input, { &all },
+    },
+    mid, {
+        pswitch, input, {
+            case, { &entry }, {  
+
+            }
+        }
+    },
+    pos, {
+        conclude, &final
+    }
+;
+
+// Decoding Algorithm
+dec:
+    pre, {
+        tokenize, input, { &all }, 
+    },
+    mid, {
+
+    },
+    pos, {
+        conclude, &final
+    }
+;

@@ -1,0 +1,96 @@
+
+file:
+    mat, &msh,
+    core, True,
+    meta, {
+        str, {
+            authors, { 'DMI Clover Lab Group', 'MintXeido' },
+            lastUpdated, '11/26/26'
+        }
+    }
+;
+
+// **** INTRODUCTION ******************************************************** 
+
+// CAUTION ( You are in the danger zone! )
+// Careful navigating this file! You are accessing manual's core data 
+// and sentence types used by simple and complex manuals (SMA & CMA).
+
+// Containers
+// Containers work differently for manual schemes as they are designed 
+// for building sementic strucutres.
+
+// <container> and {} are the same concept, just structurally different
+// for expressing it in different ways. {} Is used when it is a nested 
+// container.
+
+//      Simple Container
+//      <container>: 
+//          <identifier>, {<field>, ... }
+
+//      Compound Container
+//      <container>: 
+//          <identifier>, {<field>, ..., { <field>, ... } }
+
+// ST & DT objects
+// Once the manual library runs, it expects to see either 'st:' first and 
+// or 'dt:' first or secondly.
+
+// **** STYPES **************************************************************
+
+// Stype Headers
+// <container> 
+
+// The 1st field will always be a object on all stypes by default.
+
+// A field is determined by '&' at the beginning, this is exclusive to stypes
+// representing a core component. They are capable of holding stypes other 
+// than just properties, imagine it as a modular lego slot.
+
+// When a field begins '!' it explicitly instructs manual library that it is NOT 
+// included. Useful when not including datatypes since the manual library by default
+// expects the 1st field of each sentence to be a object (Datatype or Logictype).
+
+// Stypes are nestable and capable of holding other stypes inside. 
+// IMPORTANT: Stypes are constants once declared and initialized by the library, 
+// which means it cannot be removed or changed as they are structurally glued on. 
+// -> Stypes can ONLY be created once and exist individually. <-
+
+// Simple Container
+// <container>: 
+//      <identifier>, {<field>, ... }
+
+// Compound Container
+// <container>: 
+//     <identifier>, {<field>, ..., { <field>, ... } }
+
+set:
+    constant, {!OB, &VL},                   // As '<value>;'
+    sur, {!OB, &ID, &constant},             // As '<identifier>, <value>;'
+    item, {&constant},                      // As '<object>, <value>;'
+    entry, {sur},                           // As '<object>, <identifier>, <value>;'
+    auto, {{&entry, ...}},                  // As '<object>: <object>, <identifier>, <value>, ... ;'
+    shelf, {&ID, {&entry, ...}},            // As '<object>, <identifier>: <object>, <identifier>, <value>, ... ;'
+    scope, {&ID, {&item, ...}}              // As '<object>, <identifier>: <object>, <value>, ... ;'
+;
+
+// **** DATATYPES **********************************************************
+
+// DataType Headers
+
+// <container>: 
+//    { <string>, ... }, <identifier>, <string>, { <stype>, ... },
+//    ...
+
+dat: 
+    {'ANY'}, any, 'object', { &auto, &entry },
+    {'STRING'}, str, 'str', { &auto, &entry, &item },
+    {'INTEGER'}, int, 'int', { &auto, &entry },
+    {'BOOLEAN'}, boo, 'bool', { &auto, &entry }, 
+    {'RECORD', 'DICTIONARY'}, rec, 'dict', { &auto, &shelf },
+    {'ARRAY', 'LIST'}, arr, 'list', { &auto, &scope }
+; 
+
+// **** LOGIC *************************************************************
+// Only functional if systemitcally implemented to manual library
+// Effective only to comple manuals

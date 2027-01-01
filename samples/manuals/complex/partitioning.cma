@@ -1,0 +1,39 @@
+
+// An array of strings
+arr[str], myStrings1:
+    helloworld,
+    blahblah,
+    pizza,
+    hotdog,
+    apples;
+
+// A dictionary of strings
+rec[str], myStrings3:
+    k0, iLikeCats,
+    k1, 'Did you know that Alice went to the wonderland?',
+    k2, Will the cloud be loud with the sound beloved around?,
+    k3, RandomText,
+    k4, "This should work";
+
+// Creates a 5x3 array matrix of integers
+arr[arr[int]], myMatrix:
+    {3, 6, 1},
+    {7, 1, 6},
+    {1, 4, 8},
+    {8, 1, 0},
+    {1, 6, 9};
+
+// Creates a dictionary with nested dictionaries
+rec[rec[any]], myMatrix:
+    randomkey1, { 
+        name, axel
+        order, pizza
+    },
+    randomkey2, { 
+        name, tessa
+        order, soup
+    },
+    randomkey3, { 
+        name, ellie
+        order, tomatoes
+    };

@@ -1,0 +1,50 @@
+
+// Ranges can be used to indicate the range of something within an array, dictionary or compound entry and specify size.
+
+// The ~ operator means 'is/are'
+
+// >> begins at the start while << means at the end, when using thesse operators, it 
+// must be set first at the beginning before writing the range expression.
+// In the book it is said inversely that << is beginning and >> is at the end, but that is logically wrong and must be correct
+// later on.
+
+// When setting ' >> ' Manual would interpret it as reading from right to left meanwhile << is left to right. 
+
+// Initializes an array with a size of 4 (Which is 5) with 3 integers and 2 any kind of values, in this case, a string and boolean at the end
+arr[4, >>0|2~int, <<0|1~any], myNumbersAndDatas:
+    5,
+    235,
+    96,
+    true,
+    'Bonjour everyone!';
+
+// At beginning (>>) and At end (<<) operators are optional use, by defualt, if not set, it'll read 
+// the paritioning expression 'at beginning' order
+arr[3, 0|1~int, 2~str, 3~boo], myRangedArray:
+    3455,
+    231,
+    joined?,
+    yes;
+
+// Works this way as well
+arr[3, 0|1~int, 2~str[2], 3~boo], myRangedArray:
+    3455,
+    231,
+    { Yes, No, Maybe? },
+    yes;
+
+// Illegal expressions
+
+// You cannot fixate a container's size 2 times, only 1
+// rec[3, 8], myDictionary:   <-- This will not be accepted
+//      k4, 2,
+//      k36 0,
+//      k2, 0,
+//      k1, 5;
+
+// You cannot fixate a container's size with a range
+// rec[0|4], myDictionary:   <-- This will not be accepted
+//      k4, 2,
+//      k36 0,
+//      k2, 0,
+//      k1, 5;
