@@ -27,13 +27,15 @@ arr:
         str, 'b',
         str, 'c',
         str, 'd',
-        str, 'e';
+        str, 'e'
+    ;
     myArray2:
         int, 1,
         int, 2,
         int, 3,
         int, 4,
-        int, 5;
+        int, 5
+    ;
 ;
 rec:
     myDict1:
@@ -41,11 +43,13 @@ rec:
         str, myFavFood2, 'waffles',
         str, myFavFood3, 'spaghetti',
         str, myFavFood4, 'ice cream',
-        str, myFavFood5, 'chicken';
+        str, myFavFood5, 'chicken'
+    ;
     myDict2:
         int, myFavFood1Ammount, 1,
         int, myFavFood2Ammount, 5,
         int, myFavFood3Ammount, 2,
         int, myFavFood4Ammount, 12,
-        int, myFavFood5Ammount, 3;
+        int, myFavFood5Ammount, 3
+    ;
 ;

@@ -8,8 +8,3 @@ box, myBox1Partitioned[str::int::boo]:
     A, B, C ::
     4, 8, 2 ::
     1, 0, 0;
-
-box, myBox1Partitioned2[str::int::boo]:
-    A, B, C ::
-    4, 8, 2 ::
-    1, 0, 0;

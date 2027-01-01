@@ -1,0 +1,71 @@
+file:
+    mat, &msh,
+    core, False,
+    uncommon, True,
+    meta, {
+        str, {
+            authors, { 'DMI Clover Lab Group', 'MintXeido' },
+            lastUpdated, '01/01/27'
+        }
+    }
+;
+
+use: 'common.msh';
+
+// **** UNCOMMON STYPES ****************************************************
+
+set:
+    mold, {
+        head,      { &OB, &ID },
+        body,      { &constant, ... },
+        partition, { &OB, range, deep },
+        emit,      matrix
+    }
+;
+
+// **** UNCOMMON DATATYPES *************************************************
+
+dat:
+    box, {
+        aliases, { 'BOX', 'MOLD' },
+        host,    'list',
+        stypes,  { &auto, &mold },
+        default, []
+    },
+    flo, {
+        aliases, { 'FLOAT' },
+        host,    'float',
+        stypes,  { &auto, &entry, &compound_entry },
+        default, 0.0
+    },
+    dob, {
+        aliases, { 'DOUBLE' },
+        host,    'float',
+        stypes,  { &auto, &entry, &compound_entry },
+        default, 0.0
+    },
+    chr, {
+        aliases, { 'CHAR', 'CHARACTER' },
+        host,    'str',
+        stypes,  { &auto, &entry, &compound_entry },
+        default, ''
+    },
+    uni, {
+        aliases, { 'UINT', 'UNSIGNED' },
+        host,    'int',
+        stypes,  { &auto, &entry, &compound_entry },
+        default, 0
+    },
+    emp, {
+        aliases, { 'EMPTY', 'NONE', 'NULL' },
+        host,    'NoneType',
+        stypes,  { &auto, &entry },
+        default, None
+    },
+    hex, {
+        aliases, { 'HEX', 'HEXADECIMAL' },
+        host,    'int',
+        stypes,  { &auto, &entry, &compound_entry },
+        default, 0
+    }
+;

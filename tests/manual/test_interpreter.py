@@ -172,9 +172,15 @@ class SampleSimpleManualTests(unittest.TestCase):
         with self.assertRaises(ManualDataError):
             interpret_sma("boo, badBools, {true, maybe};")
 
-    def test_compound_entry_example_rejects_non_integers(self) -> None:
-        with self.assertRaises(ManualDataError):
-            SimpleManual(str(SAMPLES_SIMPLE / "compoundEntryExample.sma"))
+    def test_compound_entry_example(self) -> None:
+        m = SimpleManual(str(SAMPLES_SIMPLE / "compoundEntryExample.sma"))
+        self.assertEqual(
+            m["myStringCompoundEntry1"],
+            ["compoundEntry1", "compoundEntry2", "compoundEntry3"],
+        )
+        self.assertEqual(m["myNumberCompoundEntry1"], [-294, 0, 34])
+        self.assertEqual(m["myNumberCompoundEntry2"], [-294, 0, 34])
+        self.assertEqual(m["myBoolCompoundEntry1"], [True, False, False])
 
     def test_overflowing_example(self) -> None:
         m = SimpleManual(str(SAMPLES_SIMPLE / "overflowingExample.sma"))
@@ -259,6 +265,29 @@ class SampleSimpleManualTests(unittest.TestCase):
         self.assertEqual(data["stats"], {"level": 7})
         self.assertEqual(data["letters"], ["a", "b"])
         self.assertEqual(data["digits"], [1, 2])
+
+    def test_datatype_defaults_when_value_omitted(self) -> None:
+        data = interpret_sma(
+            """
+            str, s;
+            int, i;
+            boo, b;
+            any, a;
+            rec, r1;
+            rec, r2;
+            arr, l1;
+            arr, l2;
+            """
+        )
+        self.assertEqual(data["s"], "")
+        self.assertEqual(data["i"], 0)
+        self.assertIs(data["b"], False)
+        self.assertIsNone(data["a"])
+        self.assertEqual(data["r1"], {})
+        self.assertEqual(data["l1"], [])
+        # Ensure mutable defaults are independent instances
+        self.assertIsNot(data["r1"], data["r2"])
+        self.assertIsNot(data["l1"], data["l2"])
 
 
 if __name__ == "__main__":

@@ -1,28 +1,77 @@
 """Manual parsing and interpretation modules (.msh, .sma, .cma)."""
 
+from .complex_interpreter import interpret_cma
+from .convert import (
+    CSVTarget,
+    cma_to_csv,
+    cma_to_sma,
+    csv_to_cma,
+    csv_to_sma,
+    json_to_cma,
+    json_to_sma,
+    sma_to_cma,
+    sma_to_csv,
+    sma_to_json,
+)
+from .dea import (
+    DEFAULT_DEA_PATH,
+    DEADefinition,
+    DEASyntaxError,
+    load_dea,
+    parse_dea,
+    run_dea_decode,
+    run_dea_encode,
+)
+from .encoder import ContainerStyle, EncodingConfig, EncodingMode, encode_data
 from .interpreter import interpret_manual, interpret_sma
 from .scheme import (
     DataTypeDefinition,
     FieldDirective,
+    FieldSpec,
     ManualToken,
     MSHSyntaxError,
     SchemeRegistry,
     StypeDefinition,
     StypeReference,
     load_msh,
+    merge_registries,
     parse_msh,
 )
 
 __all__ = [
     "DataTypeDefinition",
     "FieldDirective",
+    "FieldSpec",
     "ManualToken",
     "MSHSyntaxError",
     "SchemeRegistry",
     "StypeDefinition",
     "StypeReference",
     "load_msh",
+    "merge_registries",
     "parse_msh",
+    "interpret_cma",
     "interpret_sma",
     "interpret_manual",
+    "ContainerStyle",
+    "EncodingConfig",
+    "EncodingMode",
+    "encode_data",
+    "DEFAULT_DEA_PATH",
+    "DEADefinition",
+    "DEASyntaxError",
+    "load_dea",
+    "parse_dea",
+    "run_dea_decode",
+    "run_dea_encode",
+    "json_to_cma",
+    "json_to_sma",
+    "sma_to_cma",
+    "cma_to_sma",
+    "sma_to_json",
+    "CSVTarget",
+    "cma_to_csv",
+    "csv_to_cma",
+    "csv_to_sma",
+    "sma_to_csv",
 ]

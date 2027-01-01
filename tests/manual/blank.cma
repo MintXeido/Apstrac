@@ -1,0 +1,5 @@
+
+boo, helloworld, false;
+flo, doi, 3.14;
+chr, letter, 'A';
+int, number, 42;

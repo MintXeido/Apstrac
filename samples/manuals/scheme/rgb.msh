@@ -1,0 +1,24 @@
+file:
+    mat, &msh,
+    meta, {
+        str, {
+            about, 'Sample custom scheme defining an RGB color datatype'
+        }
+    }
+;
+
+use: 'common.msh';
+
+dat:
+    rgb, {
+        aliases, { 'COLOR_RGB' },
+        host,    'dict',
+        stypes,  { &auto, &tuple },
+        fields,  {
+            R, { type, int, bounds, 0|255 },
+            G, { type, int, bounds, 0|255 },
+            B, { type, int, bounds, 0|255 }
+        },
+        default, { R, 0, G, 0, B, 0 }
+    }
+;

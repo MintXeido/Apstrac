@@ -7,7 +7,7 @@
 
 **Apstrac** is a multi-library collection of developer utilities organized by host-language **flavors** and engine/API-specific **subflavors**. It brings together deterministic text-based data formats, identity obfuscation, lightweight logging, debugging, networking/event stances, data structures, statistics, sorting, and automatic project updates.
 
-> **Current Focus:** **Apstrac Snake** (Python) — specifically the **Manual** service.
+> **Current Focus:** **Apstrac Snake** (Python) — **Manual** (`SimpleManual`, `ComplexManual`, `.msh` v2, `.dea` v2).
 
 ---
 
@@ -33,7 +33,7 @@
 
 | Flavor | Language / Target | Parent Flavor | Status |
 | --- | --- | --- | --- |
-| [Snake](foundation/flavors/snake/README.md) | Python | — | **Active** (`manual` in development) |
+| [Snake](foundation/flavors/snake/README.md) | Python | — | **Active** (`manual` working) |
 | [Cappuccino](foundation/flavors/cappuccino/README.md) | Kotlin | — | Planned |
 | [Clamshell](foundation/flavors/clamshell/README.md) | Rust | — | Planned |
 | [Expresso](foundation/flavors/expresso/README.md) | Java | — | Planned |
@@ -50,11 +50,16 @@
 ## Quick Start (Apstrac Snake — Manual)
 
 ```bash
+# Simple Manual (.sma)
 PYTHONPATH=foundation/flavors/snake/src python3 -c \
   "from manual import SimpleManual; print(SimpleManual('samples/manuals/simple/entryExample.sma').content)"
+
+# Complex Manual (.cma) with custom .msh scheme (rgb)
+PYTHONPATH=foundation/flavors/snake/src python3 -c \
+  "from manual import ComplexManual; print(ComplexManual('samples/manuals/complex/scheming.cma').content)"
 ```
 
-Run the unit test suite (Python standard library `unittest`, zero external dependencies):
+Run the unit test suite (Python standard library `unittest`, zero external dependencies — **67 tests**):
 
 ```bash
 python3 -m unittest discover -s tests/manual -v
@@ -64,7 +69,7 @@ python3 -m unittest discover -s tests/manual -v
 
 ## Documentation
 
-- [Manuals Reference](docs/manuals.md) — File variants (`.sma`, `.cma`, `.msh`, `.dea`), core stypes, and datatypes
+- [Manuals Reference](docs/manuals.md) — `.sma`, `.cma`, `.msh` v2, `.dea` v2, partitioning, defaults, and configurable encoding
 - [Manuals Prototype Audit](docs/manuals-audit.md) — Audit log and migration status for the Python handoff
 - [Agent Guide](AGENTS.md) — Repository layout, conventions, and testing workflow
 
@@ -72,9 +77,7 @@ python3 -m unittest discover -s tests/manual -v
 
 ## Roadmap
 
-- Finish `SimpleManual` metadata/uncommon stypes (`mold` and `tree` pending logic revisions)
-- Implement `ComplexManual` (`.cma`) with advanced partitioning and uncommon/custom schemes
-- Implement `ManualDEA` encoding/decoding algorithms
+- Revise and implement `mold` (`box`) and `tree` (`roo`) uncommon stypes
 - Expand **Apstrac Snake** to the remaining promised services (`aio`, `dlogger`, `texaddi`, etc.)
 - Build the cross-platform **Apstrac CLI** (with future Homebrew distribution) and **VS Code extensions**
 

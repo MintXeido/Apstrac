@@ -137,10 +137,10 @@ class ManualCoreTests(unittest.TestCase):
             ManualDataType.include("STRING_TEST", "other_key", str)
 
     def test_complex_manual_per_instance_state(self) -> None:
-        a = ComplexManual("a")
-        b = ComplexManual("b")
-        self.assertEqual(a.content, "a")
-        self.assertEqual(b.content, "b")
+        a = ComplexManual("str, k, a;")
+        b = ComplexManual("str, k, b;")
+        self.assertEqual(a.content, {"k": "a"})
+        self.assertEqual(b.content, {"k": "b"})
         self.assertEqual(a.type, ManualVariantType.COMPLEX)
 
 

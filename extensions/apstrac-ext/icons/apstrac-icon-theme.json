@@ -1,0 +1,17 @@
+{
+  "iconDefinitions": {
+    "manual": { "iconPath": "./manual.png" }
+  },
+  "fileExtensions": {
+    "sma": "manual",
+    "cma": "manual",
+    "msh": "manual",
+    "dea": "manual"
+  },
+  "languageIds": {
+    "manual-sma": "manual",
+    "manual-cma": "manual",
+    "manual-msh": "manual",
+    "manual-dea": "manual"
+  }
+}

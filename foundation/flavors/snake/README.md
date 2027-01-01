@@ -11,7 +11,7 @@ The active **Python** flavor of [Apstrac](../../../README.md).
 
 | Service | Directory | Status |
 | --- | --- | --- |
-| Manual | `src/manual/` | **Active** — `.msh` parser and `SimpleManual` (`.sma`) interpreter working |
+| Manual | `src/manual/` | **Active** — `.msh` v2, `.dea` v2, `SimpleManual`, `ComplexManual` working |
 | AIO | `src/aio/` | Planned |
 | Conclude | `src/conclude/` | Planned |
 | Dads | `src/dads/` | Planned |
@@ -32,18 +32,16 @@ src/manual/
 ├── __init__.py      # Public API re-exports, CONFIG, SCHEMES_DIR, load_core_schemes()
 ├── core/            # enums.py, errors.py, warnings.py, registry.py
 ├── documents/       # simple.py (SimpleManual), complex.py (ComplexManual)
-├── parsing/         # scheme.py (.msh parser), interpreter.py (.sma/.cma interpreter)
-├── schemes/         # common.msh, uncommon.msh, custom.msh
-└── dea/             # default.dea, idea.py
+├── parsing/         # scheme.py, interpreter.py, complex_interpreter.py, encoder.py, dea.py
+├── schemes/         # common.msh (v2), uncommon.msh, custom.msh
+└── dea/             # default.dea (v2), idea.py
 ```
 
-### Currently Supported in `SimpleManual`
-- `common.msh` stypes (`entry`, `auto`, `shelf`/`rec`, `scope`/`arr`) and datatypes (`any`, `str`, `int`, `boo`, `rec`, `arr`)
-- Partitioned type hints (`rec[T]`, `arr[T]`)
-- Interchangeable `: ... ;` and `, { ... }` container syntax
-- Strict type checking for scalar and compound entries
-- Overflowing merges for duplicate keys (configurable off via `file: overflowing, false;`)
-- `file:` metadata headers and `//` comments
+### Key Capabilities
+- **`.msh` v2:** `use:` composition, explicit `slots`/`head`/`body`/`bind`/`emit`, opt-in `partition` (`locked`, `OB`, `range`, `deep`), named-field `dat:` (`fields` with `bounds`, `default`, `accept`).
+- **`SimpleManual` (`.sma`):** Streaming lexer (`_iter_tokens`), `common.msh` stypes/datatypes, valueless defaults, strict compound entries, interchangeable `: ;` and `, { }`, overflowing merges (configurable via `file: overflowing, false;`), `//` comments.
+- **`ComplexManual` (`.cma`):** Inline `use:` schemes, `link:` file linking, custom `struct`/`tuple` datatypes (e.g., `rgb`, `vec3`, `mat3`), ranged partitioning (`>>`, `<<`, `0|1~int`, `2~str[2]`), deep partitioning (`arr[arr[int]]`, `rec[rec[any]]`), and programmatic registration (`ManualStype.include()`, `ManualDataType.include()`).
+- **Encoding & `.dea` v2:** Post-construction `configure_encoding()` / `encode()` defaulting to `preserve`, plus declarative `ini` / `dec` / `enc` pipelines and Python hook registration (`ManualDEA`).
 
 ---
 
@@ -52,14 +50,25 @@ src/manual/
 From the repository root:
 
 ```bash
+# Simple Manual (.sma)
 PYTHONPATH=foundation/flavors/snake/src python3 -c \
-  "from manual import SimpleManual; m = SimpleManual('samples/manuals/simple/shelfExample.sma'); print(m.content)"
+  "from manual import SimpleManual; print(SimpleManual('samples/manuals/simple/shelfExample.sma').content)"
+
+# Complex Manual (.cma) with custom RGB scheme
+PYTHONPATH=foundation/flavors/snake/src python3 -c \
+  "from manual import ComplexManual; print(ComplexManual('samples/manuals/complex/scheming.cma').content)"
 ```
 
 Run tests:
 
 ```bash
 python3 -m unittest discover -s tests/manual -v
+```
+
+Run the 1M-line benchmark (optional):
+
+```bash
+python3 tests/manual/bench_1m.py
 ```
 
 See the [Manuals Reference](../../../docs/manuals.md) for syntax and schema details.

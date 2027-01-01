@@ -7,6 +7,8 @@ from typing import Iterator
 
 from ..core.enums import ContentStringType, ManualVariantType
 from ..core.registry import ManualProcess, ManualScheme
+from ..parsing.convert import json_to_sma, sma_to_json
+from ..parsing.encoder import ContainerStyle, EncodingConfig, EncodingMode, encode_data
 
 
 class SimpleManual:
@@ -26,6 +28,7 @@ class SimpleManual:
         self.__state__: int = 1
         self.__type__: ManualVariantType = ManualVariantType.SIMPLE
         self.__mpid__: str = ManualProcess.new(self)
+        self.encoding_config: EncodingConfig = EncodingConfig()
 
         ManualScheme.prepare(self)
         ManualScheme.tokenize(self)
@@ -58,6 +61,45 @@ class SimpleManual:
 
     def get(self, key: str, default: object = None) -> object:
         return self.content.get(key, default)
+
+    def configure_encoding(self, **kwargs: object) -> EncodingConfig:
+        """Configure literalization and encoding settings after construction."""
+        return self.encoding_config.update(**kwargs)
+
+    def encode(self, **overrides: object) -> str:
+        """Encode this manual back to text using ``encoding_config`` (default: preserve)."""
+        cfg = EncodingConfig(
+            mode=self.encoding_config.mode,
+            container_style=self.encoding_config.container_style,
+            preserve_metadata=self.encoding_config.preserve_metadata,
+            preserve_comments=self.encoding_config.preserve_comments,
+            indent=self.encoding_config.indent,
+        )
+        if overrides:
+            cfg.update(**overrides)
+        return encode_data(self.content, cfg, source=self.__source__)
+
+    def to_json(self, *, indent: int | None = 2, sort_keys: bool = False) -> str:
+        """Convert this SimpleManual (.sma) to a JSON string."""
+        return sma_to_json(self, indent=indent, sort_keys=sort_keys)
+
+    @classmethod
+    def from_json(
+        cls,
+        json_input: str | Path | dict[str, object],
+        *,
+        mode: EncodingMode = "auto",
+        container_style: ContainerStyle = "brace",
+        indent: int = 4,
+    ) -> SimpleManual:
+        """Construct a SimpleManual from a JSON object, string, or file path."""
+        sma_text = json_to_sma(
+            json_input,
+            mode=mode,
+            container_style=container_style,
+            indent=indent,
+        )
+        return cls(sma_text)
 
     def __getitem__(self, key: str) -> object:
         return self.content[key]

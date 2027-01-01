@@ -42,8 +42,10 @@ arr[3, 0|1~int, 2~str[2], 3~boo], myRangedArray:
 //      k2, 0,
 //      k1, 5;
 
+// Acceptable expressions under certain conditions
+
 // You cannot fixate a container's size with a range
-// rec[0|4], myDictionary:   <-- This will not be accepted
+// rec[0|4], myDictionary:   <-- This will be accepted, if some parts of the range is not defined, sets the defaults of the data types instead
 //      k4, 2,
 //      k36 0,
 //      k2, 0,

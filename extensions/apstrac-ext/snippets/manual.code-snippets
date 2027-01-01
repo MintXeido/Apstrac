@@ -1,0 +1,133 @@
+{
+  "File Header": {
+    "prefix": "file",
+    "body": [
+      "file:",
+      "    mat, &${1|sma,cma,msh,dea|},",
+      "    charset, 'UTF-8',",
+      "    overflowing, ${2|true,false|}",
+      ";",
+      "$0"
+    ],
+    "description": "Insert a Manual file metadata header"
+  },
+  "Entry": {
+    "prefix": "entry",
+    "body": [
+      "${1|str,int,boo,any|}, ${2:name}, ${3:value};"
+    ],
+    "description": "Insert a Manual entry statement"
+  },
+  "Auto Block": {
+    "prefix": "auto",
+    "body": [
+      "${1|str,int,boo,any|}:",
+      "    ${2:key}, ${3:value},",
+      "    ${4:key2}, ${5:value2};"
+    ],
+    "description": "Insert an auto organizer block"
+  },
+  "Record (Colon)": {
+    "prefix": "rec",
+    "body": [
+      "rec${1:[${2:str}]}, ${3:name}:",
+      "    ${4:key}, ${5:value};"
+    ],
+    "description": "Insert a record (shelf) block"
+  },
+  "Record (Brace)": {
+    "prefix": "recb",
+    "body": [
+      "rec${1:[${2:str}]}, ${3:name}, {",
+      "    ${4:key}, ${5:value}",
+      "};"
+    ],
+    "description": "Insert a brace-style record (shelf) block"
+  },
+  "Array (Colon)": {
+    "prefix": "arr",
+    "body": [
+      "arr${1:[${2:int}]}, ${3:name}:",
+      "    ${4:value};"
+    ],
+    "description": "Insert an array (scope) block"
+  },
+  "Array (Brace)": {
+    "prefix": "arrb",
+    "body": [
+      "arr${1:[${2:int}]}, ${3:name}, {",
+      "    ${4:value}",
+      "};"
+    ],
+    "description": "Insert a brace-style array (scope) block"
+  },
+  "Use Scheme": {
+    "prefix": "use",
+    "body": [
+      "use: '${1:common.msh}';"
+    ],
+    "description": "Import a Manual Scheme (.msh) or DEA (.dea)"
+  },
+  "Link Manual": {
+    "prefix": "link",
+    "body": [
+      "link:",
+      "    '${1:other.cma}';"
+    ],
+    "description": "Link another .sma or .cma manual"
+  },
+  "MSH Datatype": {
+    "prefix": "dat",
+    "body": [
+      "dat:",
+      "    ${1:name}, {",
+      "        aliases, { '${2:ALIAS}' },",
+      "        host,    '${3|dict,list,str,int,bool,object|}',",
+      "        stypes,  { &auto, &${4|tuple,shelf,scope,entry|} },",
+      "        default, ${5:{}}",
+      "    }",
+      ";"
+    ],
+    "description": "Declare a v2 .msh datatype"
+  },
+  "Box Matrix (Mold)": {
+    "prefix": "box",
+    "body": [
+      "box, ${1:myBox}[${2:str::int::boo}]:",
+      "    ${3:A}, ${4:B}, ${5:C} ::",
+      "    ${6:1}, ${7:2}, ${8:3} ::",
+      "    ${9:true}, ${10:false}, ${11:true};"
+    ],
+    "description": "Insert a row-partitioned box/mold matrix"
+  },
+  "Uncommon Scalar": {
+    "prefix": "unc",
+    "body": [
+      "${1|flo,dob,chr,uni,emp,hex|}, ${2:name}, ${3:value};"
+    ],
+    "description": "Insert an uncommon scalar datatype entry"
+  },
+  "DEA Pipeline": {
+    "prefix": "dea",
+    "body": [
+      "ini:",
+      "    accept, { &sma, &cma },",
+      "    allow_comments, True,",
+      "    allow_overflow, True",
+      ";",
+      "",
+      "dec:",
+      "    pre, { normalize_newlines, True, strip_bom, True },",
+      "    mid, { parse, True, apply_defaults, True, enforce_partitions, True, enforce_bounds, True },",
+      "    pos, { sort_keys, False }",
+      ";",
+      "",
+      "enc:",
+      "    pre, { validate, True, sort_keys, False },",
+      "    mid, { mode, preserve, container_style, preserve, indent, 4 },",
+      "    pos, { preserve_metadata, True, preserve_comments, True, minify, False, trailing_newline, True }",
+      ";"
+    ],
+    "description": "Insert a v2 .dea pipeline scaffold"
+  }
+}

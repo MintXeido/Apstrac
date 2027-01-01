@@ -1,0 +1,31 @@
+file:
+    mat, &cma,
+    meta, {
+        str, {
+            about, 'Example using a custom .msh scheme (rgb) inside a Complex Manual'
+        }
+    }
+;
+
+// Load the custom RGB scheme (which composes on top of common.msh)
+use: '../scheme/rgb.msh';
+
+// Form 1: Named positional tuple with ':' and ';'
+rgb, Red: 227, 59, 70;
+rgb, Green: 55, 230, 122;
+rgb, Blue: 54, 54, 231;
+
+// Form 2: Using auto to hoist the rgb datatype across multiple entries
+rgb:
+    Coral, {255, 127, 80},
+    Mint,  {152, 255, 152},
+    Sky,   {135, 206, 235};
+
+// Default value defined in rgb.msh -> {"R": 0, "G": 0, "B": 0}
+rgb, Black;
+
+// Custom datatypes also work inside partitioned containers
+arr[rgb], palette:
+    {227, 59, 70},
+    {55, 230, 122},
+    {54, 54, 231};

@@ -1,0 +1,277 @@
+{
+  "name": "apstrac-ext",
+  "displayName": "Apstrac",
+  "description": "Syntax highlighting, snippets, icons, and editor support for Apstrac services (currently Manuals: .sma, .cma, .msh, .dea).",
+  "version": "0.1.0",
+  "publisher": "mintxeido",
+  "license": "SEE LICENSE IN ../../LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MintXeido/Apstrac"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:manual-sma",
+    "onLanguage:manual-cma",
+    "onLanguage:manual-msh",
+    "onLanguage:manual-dea"
+  ],
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Themes"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "manual-sma",
+        "aliases": ["Simple Manual", "manual-sma", "sma"],
+        "extensions": [".sma"],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/manual.png",
+          "dark": "./icons/manual.png"
+        }
+      },
+      {
+        "id": "manual-cma",
+        "aliases": ["Complex Manual", "manual-cma", "cma"],
+        "extensions": [".cma"],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/manual.png",
+          "dark": "./icons/manual.png"
+        }
+      },
+      {
+        "id": "manual-msh",
+        "aliases": ["Manual Scheme", "manual-msh", "msh"],
+        "extensions": [".msh"],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/manual.png",
+          "dark": "./icons/manual.png"
+        }
+      },
+      {
+        "id": "manual-dea",
+        "aliases": ["Manual DEA", "manual-dea", "dea"],
+        "extensions": [".dea"],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/manual.png",
+          "dark": "./icons/manual.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "manual-sma",
+        "scopeName": "source.manual",
+        "path": "./syntaxes/manual.tmLanguage.json"
+      },
+      {
+        "language": "manual-cma",
+        "scopeName": "source.manual",
+        "path": "./syntaxes/manual.tmLanguage.json"
+      },
+      {
+        "language": "manual-msh",
+        "scopeName": "source.manual",
+        "path": "./syntaxes/manual.tmLanguage.json"
+      },
+      {
+        "language": "manual-dea",
+        "scopeName": "source.manual",
+        "path": "./syntaxes/manual.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "manual-sma",
+        "path": "./snippets/manual.code-snippets"
+      },
+      {
+        "language": "manual-cma",
+        "path": "./snippets/manual.code-snippets"
+      },
+      {
+        "language": "manual-msh",
+        "path": "./snippets/manual.code-snippets"
+      },
+      {
+        "language": "manual-dea",
+        "path": "./snippets/manual.code-snippets"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "apstrac-icons",
+        "label": "Apstrac Icons",
+        "path": "./icons/apstrac-icon-theme.json"
+      }
+    ],
+    "themes": [
+      {
+        "label": "Apstrac Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/apstrac-dark-color-theme.json"
+      }
+    ],
+    "semanticTokenTypes": [
+      {
+        "id": "boolean",
+        "description": "Manual boolean literal"
+      }
+    ],
+    "semanticTokenScopes": [
+      {
+        "language": "manual-sma",
+        "scopes": {
+          "string": ["string.unquoted.manual"],
+          "number": ["constant.numeric.integer.manual"],
+          "boolean": ["constant.language.boolean.manual"],
+          "property": ["entity.name.variable.identifier.manual"],
+          "type": ["support.type.primitive.manual"]
+        }
+      },
+      {
+        "language": "manual-cma",
+        "scopes": {
+          "string": ["string.unquoted.manual"],
+          "number": ["constant.numeric.integer.manual"],
+          "boolean": ["constant.language.boolean.manual"],
+          "property": ["entity.name.variable.identifier.manual"],
+          "type": ["support.type.primitive.manual"]
+        }
+      }
+    ],
+    "commands": [
+      {
+        "command": "apstrac.manual.optimize",
+        "title": "Apstrac: Optimize Manual (Apply Intensity)"
+      },
+      {
+        "command": "apstrac.manual.literalize",
+        "title": "Apstrac: Literalize Manual (Explicit Types)"
+      },
+      {
+        "command": "apstrac.manual.smaToJson",
+        "title": "Apstrac: Convert .sma to JSON"
+      },
+      {
+        "command": "apstrac.manual.toCsv",
+        "title": "Apstrac: Convert .sma/.cma to CSV"
+      },
+      {
+        "command": "apstrac.manual.smaToCma",
+        "title": "Apstrac: Convert .sma to .cma"
+      },
+      {
+        "command": "apstrac.manual.cmaToSma",
+        "title": "Apstrac: Convert .cma to .sma"
+      }
+    ],
+    "configurationDefaults": {
+      "editor.tokenColorCustomizations": {
+        "textMateRules": [
+          {
+            "scope": "comment.line.double-slash.manual",
+            "settings": { "foreground": "#637085", "fontStyle": "italic" }
+          },
+          {
+            "scope": "keyword.control.section.manual",
+            "settings": { "foreground": "#4FD1A5", "fontStyle": "bold" }
+          },
+          {
+            "scope": ["support.type.primitive.manual", "entity.name.type.custom.manual"],
+            "settings": { "foreground": "#68B5FF" }
+          },
+          {
+            "scope": ["entity.name.variable.identifier.manual", "variable.other.property.manual"],
+            "settings": { "foreground": "#F9A8D4" }
+          },
+          {
+            "scope": "support.other.property.manual",
+            "settings": { "foreground": "#A7B8D1" }
+          },
+          {
+            "scope": "variable.language.directive.include.manual",
+            "settings": { "foreground": "#F7B267" }
+          },
+          {
+            "scope": "variable.language.directive.exclude.manual",
+            "settings": { "foreground": "#F26D6D" }
+          },
+          {
+            "scope": "constant.language.enum.manual",
+            "settings": { "foreground": "#C39BFF" }
+          },
+          {
+            "scope": ["string.quoted.double.manual", "string.quoted.single.manual"],
+            "settings": { "foreground": "#98E0A8" }
+          },
+          {
+            "scope": "string.unquoted.manual",
+            "settings": { "foreground": "#86D99F" }
+          },
+          {
+            "scope": "constant.character.escape.manual",
+            "settings": { "foreground": "#FFD166" }
+          },
+          {
+            "scope": ["constant.numeric.integer.manual", "constant.numeric.float.manual"],
+            "settings": { "foreground": "#FFB86C" }
+          },
+          {
+            "scope": ["constant.language.boolean.manual", "constant.language.null.manual"],
+            "settings": { "foreground": "#FF79C6" }
+          },
+          {
+            "scope": "keyword.operator.range.manual",
+            "settings": { "foreground": "#5EEAD4", "fontStyle": "bold" }
+          },
+          {
+            "scope": "punctuation.terminator.statement.manual",
+            "settings": { "foreground": "#7F8EA3" }
+          }
+        ]
+      }
+    },
+    "configuration": {
+      "title": "Apstrac Manual",
+      "properties": {
+        "apstrac.manual.diagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable live syntax error diagnostics and optimization suggestions for Manual files."
+        },
+        "apstrac.manual.optimizationLevel": {
+          "type": "string",
+          "enum": ["preserve", "balanced", "aggressive"],
+          "default": "balanced",
+          "enumDescriptions": [
+            "No optimization hints; preserve document as written.",
+            "Suggest partitioning homogeneous containers and grouping 3+ repeated scalar entries.",
+            "Suggest grouping 2+ repeated scalar entries and partitioning all homogeneous containers."
+          ],
+          "description": "Intensity of optimization suggestions for Manual documents."
+        },
+        "apstrac.manual.literalizationLevel": {
+          "type": "string",
+          "enum": ["explicit", "partitioned", "auto"],
+          "default": "auto",
+          "enumDescriptions": [
+            "Expand all statements to explicit <type>, <id>, <value>; form.",
+            "Use partitioned containers (rec[T], arr[T]) with explicit top-level entries.",
+            "Group top-level scalar entries into auto blocks and partition homogeneous containers."
+          ],
+          "description": "Target literalization level used when transforming Manual documents."
+        }
+      }
+    }
+  }
+}

@@ -23,7 +23,17 @@ class SchemeParserTests(unittest.TestCase):
 
         self.assertEqual(
             set(registry.stypes.keys()),
-            {"constant", "sur", "item", "entry", "auto", "shelf", "scope"},
+            {
+                "constant",
+                "sur",
+                "item",
+                "entry",
+                "auto",
+                "compound_entry",
+                "tuple",
+                "shelf",
+                "scope",
+            },
         )
         self.assertEqual(
             set(registry.datatypes.keys()),
@@ -34,23 +44,45 @@ class SchemeParserTests(unittest.TestCase):
         self.assertEqual(registry.enum_names["LIST"], "arr")
 
         constant = registry.stypes["constant"]
-        self.assertEqual(
-            constant.structure,
-            (FieldDirective(False, "OB"), FieldDirective(True, "VL")),
-        )
+        self.assertEqual(constant.structure, (FieldDirective(True, "VL"),))
+        self.assertEqual(constant.emit, "value")
+        self.assertFalse(constant.is_partitionable)
+
+        auto_stype = registry.stypes["auto"]
+        self.assertEqual(auto_stype.emit, "hoist")
+        self.assertEqual(auto_stype.bind, ("OB",))
+
+        tuple_stype = registry.stypes["tuple"]
+        self.assertEqual(tuple_stype.emit, "struct")
+        self.assertTrue(tuple_stype.is_locked)
+        self.assertFalse(tuple_stype.is_partitionable)
+
+        shelf = registry.stypes["shelf"]
+        self.assertTrue(shelf.is_partitionable)
+        self.assertTrue(shelf.allows_range)
+        self.assertTrue(shelf.allows_deep)
 
         rec = registry.datatypes["rec"]
         self.assertEqual(rec.host_target, "dict")
         self.assertEqual(tuple(ref.name for ref in rec.stypes), ("auto", "shelf"))
         self.assertTrue(all(isinstance(ref, StypeReference) for ref in rec.stypes))
+        self.assertEqual(rec.default, {})
+        self.assertTrue(rec.has_default)
 
     def test_empty_schemes_parse_cleanly(self) -> None:
-        for name in ("uncommon.msh", "custom.msh"):
-            scheme_path = _loader.MANUALS_SRC / "schemes" / name
-            registry = load_msh(scheme_path)
-            self.assertEqual(registry.stypes, {})
-            self.assertEqual(registry.datatypes, {})
-            self.assertEqual(registry.enum_names, {})
+        scheme_path = _loader.MANUALS_SRC / "schemes" / "custom.msh"
+        registry = load_msh(scheme_path)
+        self.assertEqual(registry.stypes, {})
+        self.assertEqual(registry.datatypes, {})
+        self.assertEqual(registry.enum_names, {})
+
+    def test_load_uncommon_msh(self) -> None:
+        scheme_path = _loader.MANUALS_SRC / "schemes" / "uncommon.msh"
+        registry = load_msh(scheme_path)
+        self.assertIn("mold", registry.stypes)
+        self.assertEqual(registry.stypes["mold"].emit, "matrix")
+        for dt in ("box", "flo", "dob", "chr", "uni", "emp", "hex"):
+            self.assertIn(dt, registry.datatypes)
 
     def test_forward_stype_reference_and_comments(self) -> None:
         source = """

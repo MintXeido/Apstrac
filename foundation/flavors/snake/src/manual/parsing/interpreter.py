@@ -10,9 +10,11 @@ Supports the core stypes and datatypes declared in ``schemes/common.msh``:
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from collections import deque
+from collections.abc import Iterator
 from pathlib import Path
-from typing import TYPE_CHECKING
+import re
+from typing import TYPE_CHECKING, NamedTuple
 
 from ..core.enums import ContentStringType, ManualLogType
 from ..core.errors import ManualDataError, ManualFormatError, ManualSentenceError
@@ -28,8 +30,7 @@ _BOOL_FALSE = {"false", "f", "no", "n", "0"}
 _PUNCTUATION = set(",:;{}[]")
 
 
-@dataclass(frozen=True)
-class _Token:
+class _Token(NamedTuple):
     value: str
     line: int
     column: int
@@ -53,87 +54,122 @@ def _unescape(raw: str) -> str:
     return "".join(out)
 
 
-def _lex_sma(source: str, *, allow_comments: bool = True) -> list[_Token]:
-    """Lex manual source text into flat tokens with line/column positions."""
-    tokens: list[_Token] = []
-    i = 0
+_LEX_WITH_COMMENTS = re.compile(
+    r'(\s+)'
+    r'|(//[^\n]*)'
+    r'|("(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\')'
+    r'|([,:;{}\[\]])'
+    r'|(["\'])'
+    r'|((?:[^,:;{}\[\]"\'/]+|/(?!\/))+)'
+)
+_LEX_NO_COMMENTS = re.compile(
+    r'(\s+)'
+    r'|("(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\')'
+    r'|([,:;{}\[\]])'
+    r'|(["\'])'
+    r'|([^,:;{}\[\]"\']+)'
+)
+
+
+def _iter_tokens(source: str, *, allow_comments: bool = True) -> Iterator[_Token]:
+    """Lazily yield tokens from manual source text with line/column positions."""
     line = 1
-    column = 1
-    length = len(source)
+    line_start = 0
 
-    def advance(ch: str) -> None:
-        nonlocal line, column
-        if ch == "\n":
-            line += 1
-            column = 1
-        else:
-            column += 1
-
-    while i < length:
-        ch = source[i]
-        if ch.isspace():
-            advance(ch)
-            i += 1
-            continue
-
-        if allow_comments and source.startswith("//", i):
-            while i < length and source[i] != "\n":
-                advance(source[i])
-                i += 1
-            continue
-
-        start_line, start_col = line, column
-
-        if ch in ("'", '"'):
-            quote = ch
-            advance(ch)
-            i += 1
-            start = i
-            while i < length:
-                cur = source[i]
-                if cur == "\\" and i + 1 < length:
-                    advance(cur)
-                    i += 1
-                    advance(source[i])
-                    i += 1
-                    continue
-                if cur == quote:
-                    body = _unescape(source[start:i])
-                    advance(cur)
-                    i += 1
-                    tokens.append(_Token(body, start_line, start_col, quoted=True))
-                    break
-                advance(cur)
-                i += 1
-            else:
+    if allow_comments:
+        for match in _LEX_WITH_COMMENTS.finditer(source):
+            kind = match.lastindex
+            start = match.start()
+            if kind == 1:  # whitespace
+                ws = match.group(1)
+                if "\n" in ws:
+                    line += ws.count("\n")
+                    line_start = start + ws.rfind("\n") + 1
+            elif kind == 2:  # comment
+                continue
+            elif kind == 3:  # quoted string
+                raw = match.group(3)
+                body = raw[1:-1]
+                if "\\" in body:
+                    body = _unescape(body)
+                yield _Token(body, line, start - line_start + 1, True)
+                if "\n" in raw:
+                    line += raw.count("\n")
+                    line_start = start + raw.rfind("\n") + 1
+            elif kind == 4:  # punctuation
+                yield _Token(match.group(4), line, start - line_start + 1)
+            elif kind == 6:  # unquoted text
+                raw = match.group(6)
+                stripped = raw.rstrip()
+                if stripped:
+                    yield _Token(stripped, line, start - line_start + 1, False)
+                if "\n" in raw:
+                    line += raw.count("\n")
+                    line_start = start + raw.rfind("\n") + 1
+            else:  # kind == 5: unterminated quote
                 raise ManualFormatError(
                     errorCode=2,
-                    atLine=start_line,
+                    atLine=line,
                     message="unterminated quoted string",
                 )
-            continue
+    else:
+        for match in _LEX_NO_COMMENTS.finditer(source):
+            kind = match.lastindex
+            start = match.start()
+            if kind == 1:  # whitespace
+                ws = match.group(1)
+                if "\n" in ws:
+                    line += ws.count("\n")
+                    line_start = start + ws.rfind("\n") + 1
+            elif kind == 2:  # quoted string
+                raw = match.group(2)
+                body = raw[1:-1]
+                if "\\" in body:
+                    body = _unescape(body)
+                yield _Token(body, line, start - line_start + 1, True)
+                if "\n" in raw:
+                    line += raw.count("\n")
+                    line_start = start + raw.rfind("\n") + 1
+            elif kind == 3:  # punctuation
+                yield _Token(match.group(3), line, start - line_start + 1)
+            elif kind == 5:  # unquoted text
+                raw = match.group(5)
+                stripped = raw.rstrip()
+                if stripped:
+                    yield _Token(stripped, line, start - line_start + 1, False)
+                if "\n" in raw:
+                    line += raw.count("\n")
+                    line_start = start + raw.rfind("\n") + 1
+            else:  # kind == 4: unterminated quote
+                raise ManualFormatError(
+                    errorCode=2,
+                    atLine=line,
+                    message="unterminated quoted string",
+                )
 
-        if ch in _PUNCTUATION:
-            tokens.append(_Token(ch, start_line, start_col))
-            advance(ch)
-            i += 1
-            continue
 
-        # Unquoted token: consume until delimiter, quote, or comment start.
-        start = i
-        while i < length:
-            cur = source[i]
-            if cur in _PUNCTUATION or cur in ("'", '"'):
-                break
-            if allow_comments and source.startswith("//", i):
-                break
-            advance(cur)
-            i += 1
-        raw = source[start:i].strip()
-        if raw:
-            tokens.append(_Token(raw, start_line, start_col, quoted=False))
+def _lex_sma(source: str, *, allow_comments: bool = True) -> list[_Token]:
+    """Lex manual source text into a list of flat tokens with line/column positions."""
+    return list(_iter_tokens(source, allow_comments=allow_comments))
 
-    return tokens
+
+def _default_value(datatype: str) -> object:
+    """Return a fresh default value when an entry omits its value."""
+    match datatype:
+        case "str":
+            return ""
+        case "int":
+            return 0
+        case "boo":
+            return False
+        case "any":
+            return None
+        case "rec":
+            return {}
+        case "arr":
+            return []
+        case _:
+            return None
 
 
 def _coerce_value(token_value: str, datatype: str, line: int, quoted: bool = False) -> object:
@@ -243,8 +279,8 @@ class _SMAParser:
         allow_comments: bool = True,
         allow_overflow: bool | None = None,
     ):
-        self.tokens = _lex_sma(source, allow_comments=allow_comments)
-        self.index = 0
+        self._token_iter: Iterator[_Token] = _iter_tokens(source, allow_comments=allow_comments)
+        self._buffer: deque[_Token] = deque()
         self.registry = registry
         self.overflow_events: list[tuple[int, str]] = []
         self._explicit_allow_overflow = allow_overflow
@@ -252,17 +288,23 @@ class _SMAParser:
         self.metadata: dict[str, object] = {}
 
     def _peek(self, offset: int = 0) -> _Token | None:
-        pos = self.index + offset
-        return self.tokens[pos] if 0 <= pos < len(self.tokens) else None
+        buf = self._buffer
+        while len(buf) <= offset:
+            tok = next(self._token_iter, None)
+            if tok is None:
+                return None
+            buf.append(tok)
+        return buf[offset]
 
     def _take(self) -> _Token:
-        tok = self._peek()
+        if self._buffer:
+            return self._buffer.popleft()
+        tok = next(self._token_iter, None)
         if tok is None:
             raise ManualFormatError(
                 errorCode=3,
                 message="Unexpected end of manual document",
             )
-        self.index += 1
         return tok
 
     def _expect(self, value: str) -> _Token:
@@ -637,6 +679,16 @@ class _SMAParser:
             if sep.value == ",":
                 name_tok = self._take()
                 after_name = self._take()
+                if after_name.value == ";":
+                    _assign_value(
+                        data,
+                        name_tok.value,
+                        _default_value(dtype),
+                        name_tok.line,
+                        allow_overflow=self.allow_overflow,
+                        logs=self.overflow_events,
+                    )
+                    continue
                 if after_name.value == ":":
                     if dtype == "rec":
                         _assign_value(

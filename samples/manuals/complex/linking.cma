@@ -1,0 +1,15 @@
+
+// Linking allows to link a .sma or .cma file with the current one
+
+link:
+    'comments.cma',
+    'deep_partitioning.cma',
+    'ranges.cma',
+;
+
+// Ways to state it:
+
+// link, <stringPath>;
+// link: <stringPath1>, <stringPath2>, ...;
+
+// Conceptually, link headword was considered to be a way to link stypes with a datatype, though that idea would be replaced with another way

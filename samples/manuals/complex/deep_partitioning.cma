@@ -26,14 +26,14 @@ arr[arr[int]], myMatrix:
 // Creates a dictionary with nested dictionaries
 rec[rec[any]], myMatrix:
     randomkey1, { 
-        name, axel
+        name, axel,
         order, pizza
     },
     randomkey2, { 
-        name, tessa
+        name, tessa,
         order, soup
     },
     randomkey3, { 
-        name, ellie
+        name, ellie,
         order, tomatoes
     };

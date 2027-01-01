@@ -1,0 +1,79 @@
+{
+  "name": "Apstrac Dark",
+  "type": "dark",
+  "semanticHighlighting": true,
+  "colors": {
+    "editor.background": "#12151B",
+    "editor.foreground": "#DCE4F0",
+    "editorCursor.foreground": "#4FD1A5",
+    "editor.lineHighlightBackground": "#1A202B",
+    "editor.selectionBackground": "#2A3A52",
+    "editorLineNumber.foreground": "#4B5668",
+    "editorLineNumber.activeForeground": "#9BB0CE"
+  },
+  "tokenColors": [
+    {
+      "scope": ["comment.line.double-slash.manual"],
+      "settings": { "foreground": "#637085", "fontStyle": "italic" }
+    },
+    {
+      "scope": ["keyword.control.section.manual"],
+      "settings": { "foreground": "#4FD1A5", "fontStyle": "bold" }
+    },
+    {
+      "scope": ["support.type.primitive.manual", "entity.name.type.custom.manual"],
+      "settings": { "foreground": "#68B5FF" }
+    },
+    {
+      "scope": [
+        "entity.name.variable.identifier.manual",
+        "variable.other.property.manual"
+      ],
+      "settings": { "foreground": "#F9A8D4" }
+    },
+    {
+      "scope": ["support.other.property.manual"],
+      "settings": { "foreground": "#A7B8D1" }
+    },
+    {
+      "scope": ["variable.language.directive.include.manual"],
+      "settings": { "foreground": "#F7B267" }
+    },
+    {
+      "scope": ["variable.language.directive.exclude.manual"],
+      "settings": { "foreground": "#F26D6D" }
+    },
+    {
+      "scope": ["constant.language.enum.manual"],
+      "settings": { "foreground": "#C39BFF" }
+    },
+    {
+      "scope": ["string.quoted.double.manual", "string.quoted.single.manual"],
+      "settings": { "foreground": "#98E0A8" }
+    },
+    {
+      "scope": ["string.unquoted.manual"],
+      "settings": { "foreground": "#86D99F" }
+    },
+    {
+      "scope": ["constant.character.escape.manual"],
+      "settings": { "foreground": "#FFD166" }
+    },
+    {
+      "scope": ["constant.numeric.integer.manual", "constant.numeric.float.manual"],
+      "settings": { "foreground": "#FFB86C" }
+    },
+    {
+      "scope": ["constant.language.boolean.manual", "constant.language.null.manual"],
+      "settings": { "foreground": "#FF79C6" }
+    },
+    {
+      "scope": ["keyword.operator.range.manual"],
+      "settings": { "foreground": "#5EEAD4", "fontStyle": "bold" }
+    },
+    {
+      "scope": ["punctuation.terminator.statement.manual"],
+      "settings": { "foreground": "#7F8EA3" }
+    }
+  ]
+}
