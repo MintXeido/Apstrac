@@ -1,2 +1,9 @@
-## Apstrac Marshmallow for Java (Minecraft Java Edition - FABRIC)
-A subflavor of Apstrac Expresso. More info coming soon. Dedicated for Fabric Modding Engine.
+# Apstrac Marshmallow (Java — Minecraft Fabric)
+
+A planned subflavor of [Apstrac Expresso](../expresso/README.md) dedicated to the **Fabric** modding engine for Minecraft Java Edition.
+
+- **Status:** Planned
+- **Parent Flavor:** [Apstrac Expresso](../expresso/README.md) (Java)
+- **Target Engine / API:** Minecraft Java Edition — Fabric
+
+See the [Manuals Reference](../../../docs/manuals.md) and root [README](../../../README.md) for project-wide specifications.
