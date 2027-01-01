@@ -171,8 +171,40 @@ Custom `.dea` files can extend `default.dea` via `use: 'default.dea';` and invok
 
 ---
 
+## Uncommon Stypes & Datatypes (`uncommon.msh`)
+
+| Name | Kind | Default | Notes |
+| --- | --- | --- | --- |
+| `mold` | stype | — | Row-separated matrix (`::`), `emit, matrix`, `partition, { &OB, range, deep }` |
+| `box` | datatype | `[]` | 2D matrix using `mold`; supports unpartitioned and `[str::int::boo]` row-partitioned forms |
+| `flo` / `dob` | datatype | `0.0` | Strict float / double |
+| `chr` | datatype | `""` | Strict single character (length 1) |
+| `uni` | datatype | `0` | Strict unsigned integer (`>= 0`) |
+| `emp` | datatype | `None` | Empty / null value (`NoneType`) |
+| `hex` | datatype | `0` | Hexadecimal (`0xFF`, `#1A`, or bare hex → `int`) |
+
+## Missing Host Policy (`ComplexManual`)
+
+`ComplexManual(..., missing_host="strict")` controls unknown `.msh` `host` targets:
+- `"strict"` (default) — raises `ManualCoreError`
+- `"permissive"` — logs a warning and falls back to the raw value / field `dict`
+- `"create"` — dynamically creates and caches a host class (`get_created_host_class(name)`)
+
+## Conversions (`manual.parsing.convert`)
+
+- **JSON ↔ `.sma`:** `sma_to_json()`, `json_to_sma()`, `SimpleManual.to_json()`, `SimpleManual.from_json()`
+- **JSON → `.cma`:** `json_to_cma(..., use_box=False)` (when `use_box=True`, 2D scalar matrices become `box`)
+- **CSV ↔ `.cma`/`.sma`:** `csv_to_cma(..., target="arr")`, `csv_to_sma()`, `cma_to_csv()`, `sma_to_csv()` (auto-detects `box`, 2D `arr`, or `arr` of `rec`)
+- **`.sma` ↔ `.cma`:** `sma_to_cma()` (lossless), `cma_to_sma(..., flatten_unsupported=False)`
+
+## Editor Support
+
+See [Apstrac Extension Pack](../extensions/apstrac-ext/README.md) (`apstrac-ext`) — by **DMI Clover Lab Group** and **Danny (MintXeido)**.
+
+---
+
 ## Concepts & Visual Diagrams
 
-- `docs/concepts/manuals/diagrams/` — Stype diagrams (`auto`, `constant`, `entry`, `item`, `mold`, `scope`, `shelf`, `sur`, `tree`)
-- `docs/concepts/manuals/intro_to_simple_manuals_i/` — Intro to Simple Manuals I (Pages I & II)
-- Note: `mold` (`box`) and `tree` (`roo`) remain deferred pending logic revisions.
+- `docs/early_concepts/manuals/diagrams/` — Early stype diagrams
+- `docs/early_concepts/manuals/intro_to_simple_manuals_i/` — Intro to Simple Manuals I (Pages I & II)
+- Note: `tree` (`roo`) remains deferred pending logic revisions.

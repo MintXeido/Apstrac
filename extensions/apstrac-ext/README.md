@@ -1,4 +1,6 @@
-# Apstrac — VS Code Extension (`apstrac-ext`)
+# Apstrac Extension Pack (`apstrac-ext`)
+
+**Authors:** DMI Clover Lab Group, Danny (MintXeido)
 
 Bundled language support, diagnostics, semantic highlighting, autocomplete, snippets, icons, and conversion commands for Apstrac services. Currently supports **Manual**:
 

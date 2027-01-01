@@ -32,16 +32,19 @@ src/manual/
 ├── __init__.py      # Public API re-exports, CONFIG, SCHEMES_DIR, load_core_schemes()
 ├── core/            # enums.py, errors.py, warnings.py, registry.py
 ├── documents/       # simple.py (SimpleManual), complex.py (ComplexManual)
-├── parsing/         # scheme.py, interpreter.py, complex_interpreter.py, encoder.py, dea.py
+├── parsing/         # scheme.py, interpreter.py, complex_interpreter.py, encoder.py, dea.py, convert.py
 ├── schemes/         # common.msh (v2), uncommon.msh, custom.msh
 └── dea/             # default.dea (v2), idea.py
 ```
 
 ### Key Capabilities
 - **`.msh` v2:** `use:` composition, explicit `slots`/`head`/`body`/`bind`/`emit`, opt-in `partition` (`locked`, `OB`, `range`, `deep`), named-field `dat:` (`fields` with `bounds`, `default`, `accept`).
+- **`uncommon.msh`:** `mold` stype (`::` row separator) and uncommon datatypes: `box` (`[]`), `flo` (`0.0`), `dob` (`0.0`), `chr` (`""`, length 1), `uni` (`0`, `>= 0`), `emp` (`None`), and `hex` (`0`, `0x`/`#`/bare hex).
 - **`SimpleManual` (`.sma`):** Streaming lexer (`_iter_tokens`), `common.msh` stypes/datatypes, valueless defaults, strict compound entries, interchangeable `: ;` and `, { }`, overflowing merges (configurable via `file: overflowing, false;`), `//` comments.
-- **`ComplexManual` (`.cma`):** Inline `use:` schemes, `link:` file linking, custom `struct`/`tuple` datatypes (e.g., `rgb`, `vec3`, `mat3`), ranged partitioning (`>>`, `<<`, `0|1~int`, `2~str[2]`), deep partitioning (`arr[arr[int]]`, `rec[rec[any]]`), and programmatic registration (`ManualStype.include()`, `ManualDataType.include()`).
+- **`ComplexManual` (`.cma`):** Inline `use:` schemes, `link:` file linking, custom `struct`/`tuple` datatypes (e.g., `rgb`, `vec3`, `mat3`), ranged partitioning (`>>`, `<<`, `0|1~int`, `2~str[2]`), deep partitioning (`arr[arr[int]]`, `rec[rec[any]]`), `missing_host` policies (`"strict"`, `"permissive"`, `"create"`), and programmatic registration (`ManualStype.include()`, `ManualDataType.include()`).
+- **Conversions (`convert.py`):** JSON ↔ `.sma`, JSON → `.cma` (`use_box`), CSV ↔ `.cma`/`.sma` (auto-detects `box`, 2D `arr`, or `arr` of `rec`), and `.sma` ↔ `.cma`.
 - **Encoding & `.dea` v2:** Post-construction `configure_encoding()` / `encode()` defaulting to `preserve`, plus declarative `ini` / `dec` / `enc` pipelines and Python hook registration (`ManualDEA`).
+- **VS Code Support:** [Apstrac Extension Pack](../../../extensions/apstrac-ext/README.md) (`apstrac-ext`).
 
 ---
 

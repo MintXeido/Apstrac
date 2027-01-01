@@ -1,9 +1,11 @@
 {
   "name": "apstrac-ext",
-  "displayName": "Apstrac",
-  "description": "Syntax highlighting, snippets, icons, and editor support for Apstrac services (currently Manuals: .sma, .cma, .msh, .dea).",
+  "displayName": "Apstrac Extension Pack",
+  "description": "Syntax highlighting, diagnostics, semantic tokens, autocomplete, snippets, icons, and conversion commands for Apstrac services (currently Manuals: .sma, .cma, .msh, .dea).",
   "version": "0.1.0",
   "publisher": "mintxeido",
+  "author": "DMI Clover Lab Group, Danny (MintXeido)",
+  "icon": "icons/apstrac.png",
   "license": "SEE LICENSE IN ../../LICENSE",
   "repository": {
     "type": "git",

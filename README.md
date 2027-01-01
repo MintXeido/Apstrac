@@ -59,7 +59,7 @@ PYTHONPATH=foundation/flavors/snake/src python3 -c \
   "from manual import ComplexManual; print(ComplexManual('samples/manuals/complex/scheming.cma').content)"
 ```
 
-Run the unit test suite (Python standard library `unittest`, zero external dependencies — **67 tests**):
+Run the unit test suite (Python standard library `unittest`, zero external dependencies — **86 tests**):
 
 ```bash
 python3 -m unittest discover -s tests/manual -v
@@ -69,9 +69,16 @@ python3 -m unittest discover -s tests/manual -v
 
 ## Documentation
 
-- [Manuals Reference](docs/manuals.md) — `.sma`, `.cma`, `.msh` v2, `.dea` v2, partitioning, defaults, and configurable encoding
-- [Manuals Prototype Audit](docs/manuals-audit.md) — Audit log and migration status for the Python handoff
+- [Manuals Reference](docs/manuals.md) — `.sma`, `.cma`, `.msh` v2, `.dea` v2, uncommon types (`box`/`mold`, `flo`, `dob`, `chr`, `uni`, `emp`, `hex`), conversions (JSON/CSV/`.cma`↔`.sma`), and `missing_host` policies
+- [Apstrac Extension Pack](extensions/apstrac-ext/README.md) — VS Code extension (`apstrac-ext`) with highlighting, semantic tokens, live diagnostics, workspace `.msh` scanning, autocomplete, and conversion commands
 - [Agent Guide](AGENTS.md) — Repository layout, conventions, and testing workflow
+
+---
+
+## Authors
+
+- **DMI Clover Lab Group**
+- **Danny (MintXeido)**
 
 ---
 
