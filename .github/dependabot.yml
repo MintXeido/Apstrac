@@ -1,0 +1,32 @@
+version: 2
+
+updates:
+  # Keep GitHub Actions workflows up to date
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "github-actions"
+
+  # Monitor Python dependencies if/when added to Apstrac Snake
+  - package-ecosystem: "pip"
+    directory: "/foundation/flavors/snake"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "python"
+
+  # Monitor VS Code extension dependencies if/when added to apstrac-ext
+  - package-ecosystem: "npm"
+    directory: "/extensions/apstrac-ext"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "extension"
